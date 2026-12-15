@@ -1,5 +1,0 @@
-# Normalize line endings: LF in the repository and in checkouts, except Windows scripts.
-* text=auto eol=lf
-*.bat text eol=crlf
-
-*.jar binary

@@ -1,4 +1,0 @@
-dependencies {
-  testImplementation libs.randomizedtesting.runner
-  testImplementation libs.assertj
-}

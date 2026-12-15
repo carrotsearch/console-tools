@@ -1,6 +1,0 @@
-
-dependencies {
-  api libs.slf4j.api
-  api libs.log4j.core
-  api libs.log4j.slf4j2
-}
