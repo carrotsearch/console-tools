@@ -9,11 +9,11 @@ on: # zizmor: ignore[dangerous-triggers]
 
   pull_request:
     branches:
-      - master
+      - main
 
   push:
     branches:
-      - master
+      - main
 
   workflow_run:
     workflows: ["Dependabot PR lock file update"]
@@ -25,7 +25,7 @@ permissions:
   contents: read
 
 # A newer push to the same branch or pull request supersedes a run still in progress. The event
-# name keeps workflow_run builds (whose github.ref is master) apart from builds of master itself.
+# name keeps workflow_run builds (whose github.ref is main) apart from builds of main itself.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.workflow_run.head_branch || github.ref }}
   cancel-in-progress: true

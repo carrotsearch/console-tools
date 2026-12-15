@@ -21,7 +21,7 @@ configure(rootProject) {
       licenses {
         license {
           name = 'BSD License'
-          url = 'https://github.com/carrotsearch/console-tools/blob/master/LICENSE.txt'
+          url = 'https://github.com/carrotsearch/console-tools/blob/main/LICENSE.txt'
         }
       }
 
