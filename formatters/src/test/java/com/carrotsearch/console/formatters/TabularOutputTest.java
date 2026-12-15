@@ -14,8 +14,8 @@ public class TabularOutputTest {
   @Test
   public void oneRow() {
     checkEquals(
-        (sw) -> TabularOutput.to(sw).outputHeaders(false).addColumns("A", "B").build(),
-        (to) -> {
+        sw -> TabularOutput.to(sw).outputHeaders(false).addColumns("A", "B").build(),
+        to -> {
           to.append("a", "b").nextRow();
         },
         "a b");
@@ -24,13 +24,13 @@ public class TabularOutputTest {
   @Test
   public void changedWidth() {
     checkEquals(
-        (sw) ->
+        sw ->
             TabularOutput.to(sw)
                 .outputHeaders(false)
                 .columnSeparator("|")
                 .addColumns("A", "B")
                 .build(),
-        (to) -> {
+        to -> {
           to.append("a", "bb").nextRow();
           to.append("aa", "b").nextRow();
         },
@@ -41,8 +41,8 @@ public class TabularOutputTest {
   @Test
   public void headers() {
     checkEquals(
-        (sw) -> TabularOutput.to(sw).columnSeparator("|").addColumns("A", "B").build(),
-        (to) -> {
+        sw -> TabularOutput.to(sw).columnSeparator("|").addColumns("A", "B").build(),
+        to -> {
           to.append("a", "b").nextRow();
         },
         "A|B",
@@ -52,8 +52,8 @@ public class TabularOutputTest {
   @Test
   public void headersUpdateAfterSizedChanged() {
     checkEquals(
-        (sw) -> TabularOutput.to(sw).columnSeparator("|").addColumns("A", "B").build(),
-        (to) -> {
+        sw -> TabularOutput.to(sw).columnSeparator("|").addColumns("A", "B").build(),
+        to -> {
           to.append("a", "b").nextRow();
           to.append("aa", "bb").nextRow();
         },
@@ -66,7 +66,7 @@ public class TabularOutputTest {
   @Test
   public void noAutoflushAlignments() {
     checkEquals(
-        (sw) ->
+        sw ->
             TabularOutput.to(sw)
                 .columnSeparator("|")
                 .noAutoFlush()
@@ -74,7 +74,7 @@ public class TabularOutputTest {
                 .addColumn("B", c -> c.alignCenter())
                 .addColumn("C", c -> c.alignRight())
                 .build(),
-        (to) -> {
+        to -> {
           to.append("a", "b", "c").nextRow();
           to.append("aa", "bb", "cc").nextRow();
           to.append("aaa", "bbb", "ccc").nextRow();
@@ -89,14 +89,14 @@ public class TabularOutputTest {
   @Test
   public void customFormatter() {
     checkEquals(
-        (sw) ->
+        sw ->
             TabularOutput.to(sw)
                 .columnSeparator("|")
                 .noAutoFlush()
                 .outputHeaders(false)
                 .addColumn("A", c -> c.format("%6.2f"))
                 .build(),
-        (to) -> {
+        to -> {
           to.append(1.2f).nextRow();
           to.flush();
         },
@@ -106,13 +106,13 @@ public class TabularOutputTest {
   @Test
   public void headersLongerThanData() {
     checkEquals(
-        (sw) ->
+        sw ->
             TabularOutput.to(sw)
                 .columnSeparator("|")
                 .outputHeaders(true)
                 .addColumn("AAA", c -> c.alignCenter())
                 .build(),
-        (to) -> {
+        to -> {
           to.append("a").nextRow();
           to.flush();
         },
