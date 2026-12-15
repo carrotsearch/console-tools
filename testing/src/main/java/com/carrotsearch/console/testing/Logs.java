@@ -24,7 +24,7 @@ public class Logs {
   public static void capture(
       Logger logger, BiConsumer<Logger, CapturedLogEvent> evConsumer, ThrowingCallable c) {
     PropertyChangeListener propertyChangeListener =
-        (prop) -> {
+        prop -> {
           if (Objects.equals(prop.getPropertyName(), LoggerContext.PROPERTY_CONFIG)) {
             LoggerContext ctx = (LoggerContext) LogManager.getContext(false);
             org.apache.logging.log4j.core.config.Configuration configuration =
@@ -61,20 +61,19 @@ public class Logs {
   public static List<String> captureAsStrings(Logger logger, ThrowingCallable c) {
     List<CapturedLogEvent> capture = capture(logger, c);
     return capture.stream()
-        .map(
-            event -> {
-              String line = event.getMessage();
+        .map(event -> {
+          String line = event.getMessage();
 
-              if (event.getThrowable() != null) {
-                ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                PrintStream pw = new PrintStream(baos, true, StandardCharsets.UTF_8);
-                event.getThrowable().printStackTrace(pw);
-                pw.flush();
+          if (event.getThrowable() != null) {
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            PrintStream pw = new PrintStream(baos, true, StandardCharsets.UTF_8);
+            event.getThrowable().printStackTrace(pw);
+            pw.flush();
 
-                line = line + "\n" + baos.toString(StandardCharsets.UTF_8);
-              }
-              return line;
-            })
+            line = line + "\n" + baos.toString(StandardCharsets.UTF_8);
+          }
+          return line;
+        })
         .collect(Collectors.toList());
   }
 
